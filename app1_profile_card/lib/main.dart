@@ -70,6 +70,28 @@ class ProfileScreen extends StatelessWidget {
                     ),
                   ),
                 ),
+                SizedBox(height: 16),
+                Card(
+                  child: Column(
+                    children: [
+                      ListTile(
+                        leading: Icon(Icons.email),
+                        title: Text('Email'),
+                        subtitle: Text('akinwumi.al-ameen@st.tau.edu.ng'),
+                      ),
+                      ListTile(
+                        leading: Icon(Icons.phone),
+                        title: Text('Phone'),
+                        subtitle: Text('0800 000 0000'),
+                      ),
+                      ListTile(
+                        leading: Icon(Icons.code),
+                        title: Text('GitHub'),
+                        subtitle: Text('Al-Ameen-glitch'),
+                      ),
+                    ],
+                  ),
+                ),
               ],
             ),
           ),
