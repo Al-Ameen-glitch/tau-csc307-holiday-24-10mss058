@@ -4,8 +4,15 @@ void main() {
   runApp(const ProfileApp());
 }
 
-class ProfileApp extends StatelessWidget {
+class ProfileApp extends StatefulWidget {
   const ProfileApp({super.key});
+
+  @override
+  State<ProfileApp> createState() => _ProfileAppState();
+}
+
+class _ProfileAppState extends State<ProfileApp> {
+  bool isDark = true;
 
   @override
   Widget build(BuildContext context) {
@@ -13,24 +20,48 @@ class ProfileApp extends StatelessWidget {
       title: 'Student Profile',
       debugShowCheckedModeBanner: false,
       theme: ThemeData(
+        colorScheme: ColorScheme.fromSeed(seedColor: Colors.deepPurple),
+      ),
+      darkTheme: ThemeData(
         colorScheme: ColorScheme.fromSeed(
           seedColor: Colors.deepPurple,
           brightness: Brightness.dark,
         ),
         scaffoldBackgroundColor: const Color(0xFF1E1E24),
       ),
-      home: const ProfileScreen(),
+      themeMode: isDark ? ThemeMode.dark : ThemeMode.light,
+      home: ProfileScreen(
+        isDark: isDark,
+        onThemeChanged: (value) {
+          setState(() {
+            isDark = value;
+          });
+        },
+      ),
     );
   }
 }
 
 class ProfileScreen extends StatelessWidget {
-  const ProfileScreen({super.key});
+  const ProfileScreen({
+    super.key,
+    required this.isDark,
+    required this.onThemeChanged,
+  });
+
+  final bool isDark;
+  final ValueChanged<bool> onThemeChanged;
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: const Text('My Profile')),
+      appBar: AppBar(
+        title: const Text('My Profile'),
+        actions: [
+          Icon(isDark ? Icons.dark_mode : Icons.light_mode),
+          Switch(value: isDark, onChanged: onThemeChanged),
+        ],
+      ),
       body: SingleChildScrollView(
         padding: const EdgeInsets.all(20),
         child: Center(
