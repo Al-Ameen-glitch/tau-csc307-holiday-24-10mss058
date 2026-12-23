@@ -94,7 +94,7 @@ class ProfileScreen extends StatelessWidget {
                         Text('Level: 300'),
                         SizedBox(height: 12),
                         Text(
-                          'I am a Software Engineering student who enjoys building apps.',
+                          'Passionate Software Engineering student with a strong interest in mobile and web development. I enjoy building innovative applications, solving real-world problems, and turning creative ideas into functional digital solutions. Always learning, improving, and growing as a developer.',
                           textAlign: TextAlign.center,
                         ),
                       ],
@@ -113,7 +113,7 @@ class ProfileScreen extends StatelessWidget {
                       ListTile(
                         leading: Icon(Icons.phone),
                         title: Text('Phone'),
-                        subtitle: Text('0800 000 0000'),
+                        subtitle: Text('08130297365'),
                       ),
                       ListTile(
                         leading: Icon(Icons.code),
