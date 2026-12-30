@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
-import 'cgpa_tab.dart';
-import 'converter_tab.dart';
+import 'screens/cgpa_tab.dart';
+import 'screens/converter_tab.dart';
 
 void main() {
   runApp(const UnitApp());
@@ -27,7 +27,10 @@ class UnitApp extends StatelessWidget {
           appBar: AppBar(
             title: const Text('Smart Calculator'),
             bottom: const TabBar(
-              tabs: [Tab(text: 'Converter'), Tab(text: 'CGPA')],
+              tabs: [
+                Tab(text: 'Converter'),
+                Tab(text: 'CGPA'),
+              ],
             ),
           ),
           body: const TabBarView(children: [ConverterTab(), CgpaTab()]),
